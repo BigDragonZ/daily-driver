@@ -54,49 +54,58 @@ export function SidebarNavigation({
   currentEntryId,
   onNavigate,
 }: SidebarNavigationProps) {
-  if (domain.children.length === 0) return null;
-
   return (
     <nav aria-label="领域目录" className="text-sm">
       <p className="font-serif text-base font-semibold tracking-wide text-ink">{domain.title}</p>
-      <ul className="mt-5 space-y-6">
-        {domain.children.map((section) => (
-          <li key={section.id}>
-            {section.children.length === 0 ? (
-              <>
-                <h2 className="text-xs font-medium tracking-[0.15em] text-ink-muted">
-                  {section.title}
-                </h2>
-                <EntryLinks
-                  topicId={section.id}
-                  entries={entries}
-                  currentEntryId={currentEntryId}
-                  onNavigate={onNavigate}
-                />
-              </>
-            ) : (
-              <>
-                <h2 className="text-xs font-medium tracking-[0.15em] text-ink-muted">
-                  {section.title}
-                </h2>
-                <ul className="mt-3 space-y-4">
-                  {section.children.map((topic) => (
-                    <li key={topic.id}>
-                      <h3 className="font-serif text-sm text-ink">{topic.title}</h3>
-                      <EntryLinks
-                        topicId={topic.id}
-                        entries={entries}
-                        currentEntryId={currentEntryId}
-                        onNavigate={onNavigate}
-                      />
-                    </li>
-                  ))}
-                </ul>
-              </>
-            )}
-          </li>
-        ))}
-      </ul>
+      {domain.children.length === 0 ? (
+        <div className="mt-3">
+          <EntryLinks
+            topicId={domain.id}
+            entries={entries}
+            currentEntryId={currentEntryId}
+            onNavigate={onNavigate}
+          />
+        </div>
+      ) : (
+        <ul className="mt-5 space-y-6">
+          {domain.children.map((section) => (
+            <li key={section.id}>
+              {section.children.length === 0 ? (
+                <>
+                  <h2 className="text-xs font-medium tracking-[0.15em] text-ink-muted">
+                    {section.title}
+                  </h2>
+                  <EntryLinks
+                    topicId={section.id}
+                    entries={entries}
+                    currentEntryId={currentEntryId}
+                    onNavigate={onNavigate}
+                  />
+                </>
+              ) : (
+                <>
+                  <h2 className="text-xs font-medium tracking-[0.15em] text-ink-muted">
+                    {section.title}
+                  </h2>
+                  <ul className="mt-3 space-y-4">
+                    {section.children.map((topic) => (
+                      <li key={topic.id}>
+                        <h3 className="font-serif text-sm text-ink">{topic.title}</h3>
+                        <EntryLinks
+                          topicId={topic.id}
+                          entries={entries}
+                          currentEntryId={currentEntryId}
+                          onNavigate={onNavigate}
+                        />
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
     </nav>
   );
 }

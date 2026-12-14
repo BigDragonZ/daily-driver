@@ -182,6 +182,87 @@ describe('App', () => {
     ).toBeInTheDocument();
   });
 
+  it('makes entries attached directly to a childless top-level domain reachable and navigable', () => {
+    const depthOneNavigation: NavigationFile = {
+      version: 1,
+      nodes: [
+        navigation.nodes[0],
+        { id: 'essay', title: '随笔', slug: 'essay', children: [] },
+      ],
+    };
+    const EssayEntry = () => <p>把零散的思考写成可以重读的文字。</p>;
+    const depthOneModules: Record<string, EntryModule> = {
+      'hooks.tsx': modules['hooks.tsx'],
+      'essay.tsx': {
+        meta: { id: '2026-12-14-essay', date: '2026-12-14', title: '写作即思考', topicId: 'essay' },
+        default: EssayEntry,
+      },
+    };
+    const depthOneRepository = createLearningRepository(depthOneNavigation, depthOneModules);
+
+    render(<App repository={depthOneRepository} />);
+
+    const topNav = screen.getByRole('navigation', { name: '知识领域' });
+    fireEvent.click(within(topNav).getByRole('button', { name: '随笔' }));
+
+    const sidebar = screen.getByRole('navigation', { name: '领域目录' });
+    const entryLink = within(sidebar).getByRole('link', { name: '写作即思考' });
+    expect(entryLink).toHaveAttribute('href', '/learn/2026-12-14-essay');
+
+    fireEvent.click(entryLink);
+
+    expect(screen.getByRole('heading', { level: 1, name: '写作即思考' })).toBeInTheDocument();
+    expect(screen.getByText('把零散的思考写成可以重读的文字。')).toBeInTheDocument();
+    expect(within(topNav).getByRole('button', { name: '随笔' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    expect(screen.getByRole('link', { name: '写作即思考' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
+  });
+
+  it('shows the mobile directory for a depth-1 leaf domain and closes it via brand or entry click', () => {
+    const depthOneNavigation: NavigationFile = {
+      version: 1,
+      nodes: [{ id: 'essay', title: '随笔', slug: 'essay', children: [] }],
+    };
+    const EssayEntry = () => <p>把零散的思考写成可以重读的文字。</p>;
+    const depthOneRepository = createLearningRepository(depthOneNavigation, {
+      'essay.tsx': {
+        meta: { id: '2026-12-14-essay', date: '2026-12-14', title: '写作即思考', topicId: 'essay' },
+        default: EssayEntry,
+      },
+    });
+    window.history.pushState({}, '', '/learn/2026-12-14-essay');
+
+    render(<App repository={depthOneRepository} />);
+
+    const toggle = screen.getByRole('button', { name: /目录 · 随笔/ });
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    expect(
+      within(document.getElementById('mobile-directory')!).getByRole('link', { name: '写作即思考' }),
+    ).toHaveAttribute('href', '/learn/2026-12-14-essay');
+
+    fireEvent.click(screen.getByRole('link', { name: /日常手记/ }));
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    expect(
+      screen.getByRole('heading', { name: '从顶部或左侧选择一个知识领域开始学习' }),
+    ).toBeInTheDocument();
+
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    fireEvent.click(
+      within(document.getElementById('mobile-directory')!).getByRole('link', { name: '写作即思考' }),
+    );
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.getByRole('heading', { level: 1, name: '写作即思考' })).toBeInTheDocument();
+  });
+
   it('renders not-found for an unknown entry ID', () => {
     window.history.pushState({}, '', '/learn/does-not-exist');
     render(<App repository={createPopulatedRepository()} />);

@@ -45,7 +45,11 @@ export function AppShell({
     if (currentEntryId) navigate('/');
   };
 
-  const showSidebar = Boolean(activeDomain && activeDomain.children.length > 0);
+  const showSidebar = Boolean(
+    activeDomain &&
+      (activeDomain.children.length > 0 ||
+        entries.some((entry) => entry.topicId === activeDomain.id)),
+  );
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -57,7 +61,11 @@ export function AppShell({
       </a>
       <header className="border-b border-rule">
         <div className="mx-auto flex max-w-6xl flex-col gap-4 px-6 py-5 sm:px-8 md:flex-row md:items-baseline md:justify-between">
-          <Link to="/" className="flex w-fit items-baseline gap-3">
+          <Link
+            to="/"
+            onClick={() => setMobileNavOpen(false)}
+            className="flex w-fit items-baseline gap-3"
+          >
             <span className="font-serif text-xl font-semibold tracking-wide text-ink">日常手记</span>
             <span className="text-[0.65rem] uppercase tracking-[0.25em] text-ink-muted">
               Daily Driver

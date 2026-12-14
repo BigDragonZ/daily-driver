@@ -75,7 +75,7 @@ daily-driver/
 ├── .claude/skills/          # 项目级可触发 Skills
 ├── scripts/                 # 确定性验证与临时产物清理脚本
 └── src/
-    ├── app/                 # 路由与应用外壳（App、AppShell、HomePage、EntryPage）
+    ├── app/                 # 路由与应用外壳（App、AppShell、HomePage、EntryPage、NotFoundPage）
     ├── components/          # 顶部导航、左侧目录与阅读排版组件
     └── learning/
         ├── domain/          # 导航与页面元信息的类型、Schema 和纯函数

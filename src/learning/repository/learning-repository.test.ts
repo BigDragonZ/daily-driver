@@ -87,6 +87,33 @@ describe('learning repository', () => {
     );
   });
 
+  it('rejects entry ids containing URL-unsafe characters while allowing kebab-case ids', () => {
+    for (const unsafeChar of ['/', '?', '#']) {
+      const unsafeModules = {
+        'unsafe.tsx': entry({
+          id: `2026-12-14${unsafeChar}hooks`,
+          date: '2026-12-14',
+          title: '不安全标识',
+          topicId: 'state',
+        }),
+      };
+
+      expect(() => createLearningRepository(navigation, unsafeModules)).toThrow(
+        'Invalid entry metadata',
+      );
+    }
+
+    const safeModules = {
+      'safe.tsx': entry({
+        id: '2026-12-14-hooks',
+        date: '2026-12-14',
+        title: '闭包与依赖数组',
+        topicId: 'state',
+      }),
+    };
+    expect(() => createLearningRepository(navigation, safeModules)).not.toThrow();
+  });
+
   it('lists entries by date descending and looks up entries by id', () => {
     const modules = {
       'a.tsx': entry({ id: '2026-12-13-a', date: '2026-12-13', title: '第一天', topicId: 'state' }),
