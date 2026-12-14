@@ -24,7 +24,7 @@
 ### Task 1: 前端工程脚手架与中性入口
 
 **Files:**
-- Create: `package.json`、`package-lock.json`、`index.html`、`vite.config.ts`、`eslint.config.js`、`tsconfig*.json`
+- Create: `package.json`、`package-lock.json`、`index.html`、`vite.config.ts`、`.oxlintrc.json`（当前官方脚手架的静态检查配置）、`tsconfig*.json`
 - Create: `.gitignore`、`src/main.tsx`、`src/styles.css`、`src/app/App.tsx`
 - Modify: `README.md`（由脚手架生成，后续任务补充）
 
@@ -186,8 +186,8 @@ describe('navigation domain', () => {
 
 - [ ] **Step 2: 运行测试并确认失败**
 
-Run: `npm test -- src/learning/domain/navigation.test.ts`
-Expected: FAIL，原因是 `./navigation` 尚不存在；若 `npm test` 尚未配置，先执行 `npm pkg set scripts.test="vitest run"`。
+先执行 `npm install -D vitest` 和 `npm pkg set scripts.test="vitest run"`，再运行 `npm test -- src/learning/domain/navigation.test.ts`。
+Expected: FAIL，原因是 `./navigation` 尚不存在。
 
 - [ ] **Step 3: 实现导航模型**
 
@@ -407,6 +407,8 @@ git commit -m "feat(learning): add entry registry and repository" -m "Co-Authore
 - Produces: `App({ repository?: LearningRepository })`；`/learn/:entryId` 阅读路由。
 
 - [ ] **Step 1: 配置 Testing Library 并先写 UI 失败测试**
+
+先执行 `npm install -D jsdom @testing-library/react @testing-library/jest-dom`。
 
 `vite.config.ts` 改用 `vitest/config` 的 `defineConfig`，增加：
 
