@@ -9,8 +9,11 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "vitest run",
+    "typecheck": "tsc -b --pretty false",
+    "validate:learning": "vitest run src/learning/repository/project-learning.test.ts",
     "validate:ai": "node scripts/verify-ai-assets.mjs",
-    "clean:ai": "node scripts/clean-ai-tmp.mjs"
+    "clean:ai": "node scripts/clean-ai-tmp.mjs",
+    "verify": "npm run lint && npm run typecheck && npm run test && npm run validate:learning && npm run validate:ai && npm run build"
   },
   "dependencies": {
     "react": "^19.3.1",
