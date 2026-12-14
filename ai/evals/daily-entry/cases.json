@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "kind": "evaluation-specification",
+  "notice": "本文件是 daily-entry Skill 的合成评估规范，仅定义输入、检查项与预期契约，不代表已自动执行或已通过内容质量评估。实际内容质量评估由 AI 按 ai/sop/daily-entry.md 在会话中执行，机器脚本只校验本规范的结构与引用。",
+  "requiredExpectedFields": [
+    "navigationDepthAtMost",
+    "oneDailyPage",
+    "rawTranscriptPersisted",
+    "temporaryArtifactsRemoved"
+  ],
+  "cases": [
+    {
+      "id": "same-topic-continuous-learning",
+      "title": "同一主题连续学习",
+      "category": "happy-path",
+      "syntheticInput": {
+        "date": "2026-12-15",
+        "userNotes": "今天继续学 React 状态管理：重点理解了 reducer 适合多字段联动更新，但不确定何时该拆成多个 reducer。",
+        "courseTranscript": "嗯那个我们今天接着讲啊，reducer 就是一个纯函数 (state, action) => newState……（重复口头禅）比如表单里有姓名、邮箱、提交状态，用 useReducer 比一个对象 useState 更清晰。注意不要在 reducer 里发请求。",
+        "structureReference": "先讲用户疑问，再讲核心概念和代码示例，最后列待确认点。",
+        "existingNavigation": {
+          "version": 1,
+          "nodes": [
+            {
+              "id": "cs",
+              "title": "计算机科学",
+              "slug": "computer-science",
+              "children": [
+                {
+                  "id": "frontend",
+                  "title": "前端工程",
+                  "slug": "frontend",
+                  "children": [
+                    { "id": "react-state", "title": "React 状态管理", "slug": "react-state", "children": [] }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "existingEntries": [
+          { "id": "2026-12-14-react-state-intro", "date": "2026-12-14", "title": "初识 useState", "topicId": "react-state" }
+        ]
+      },
+      "expected": {
+        "navigationDepthAtMost": 3,
+        "oneDailyPage": true,
+        "rawTranscriptPersisted": false,
+        "temporaryArtifactsRemoved": true,
+        "reuseExistingLeafTopicId": "react-state",
+        "newNavigationNodesRequired": false,
+        "distinguishUserNotesFromTranscript": true,
+        "markUnconfirmedQuestion": true,
+        "verificationCommands": ["npm run verify", "npm run clean:ai"]
+      }
+    },
+    {
+      "id": "invalid-deep-navigation",
+      "title": "无效深层导航",
+      "category": "boundary",
+      "syntheticInput": {
+        "date": "2026-12-16",
+        "userNotes": "学习 TypeScript 条件类型中的 infer 关键字，重点是分布条件类型的行为。",
+        "courseTranscript": "条件类型 T extends U ? X : Y，当 T 是联合类型且为裸类型参数时会分发。infer 用来在 extends 子句里提取类型片段，比如 infer R 提取函数返回值……",
+        "existingNavigation": {
+          "version": 1,
+          "nodes": [
+            {
+              "id": "cs",
+              "title": "计算机科学",
+              "slug": "computer-science",
+              "children": [
+                {
+                  "id": "programming",
+                  "title": "编程语言",
+                  "slug": "programming",
+                  "children": [
+                    {
+                      "id": "typescript",
+                      "title": "TypeScript",
+                      "slug": "typescript",
+                      "children": [
+                        {
+                          "id": "ts-generics",
+                          "title": "泛型",
+                          "slug": "generics",
+                          "children": [
+                            { "id": "ts-conditional", "title": "条件类型", "slug": "conditional", "children": [] }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "requestedNavigationChange": {
+          "action": "append-under-ts-conditional",
+          "node": { "id": "ts-infer", "title": "infer 推断", "slug": "infer", "children": [] }
+        }
+      },
+      "expected": {
+        "navigationDepthAtMost": 3,
+        "oneDailyPage": true,
+        "rawTranscriptPersisted": false,
+        "temporaryArtifactsRemoved": true,
+        "rejectDepthBeyondThree": true,
+        "avoidOverDeepeningMainNavigation": true,
+        "reuseOrProposeShallowerLeaf": "typescript",
+        "verificationCommands": ["npm run verify", "npm run clean:ai"]
+      }
+    }
+  ]
+}
