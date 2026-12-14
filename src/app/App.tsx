@@ -1,11 +1,21 @@
-export function App() {
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { learningRepository } from '../learning/repository';
+import type { LearningRepository } from '../learning/repository/learning-repository';
+import { AppShell } from './AppShell';
+import { EntryPage } from './EntryPage';
+import { HomePage } from './HomePage';
+import { NotFoundPage } from './NotFoundPage';
+
+export function App({ repository = learningRepository }: { repository?: LearningRepository }) {
   return (
-    <main className="flex min-h-screen items-center justify-center p-8">
-      <section className="max-w-xl text-center">
-        <p className="text-sm tracking-[0.2em] text-emerald-800">DAILY-DRIVER</p>
-        <h1 className="mt-4 text-4xl font-semibold">从顶部或左侧选择一个知识领域开始学习</h1>
-        <p className="mt-4 text-slate-600">导航会随每日学习逐渐生长。</p>
-      </section>
-    </main>
+    <BrowserRouter>
+      <AppShell repository={repository}>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/learn/:entryId" element={<EntryPage repository={repository} />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </AppShell>
+    </BrowserRouter>
   );
 }
