@@ -1,4 +1,4 @@
-# learning-journal 设计规范
+# daily-driver 设计规范
 
 - 日期：2026-12-14
 - 状态：已确认
@@ -68,7 +68,7 @@
 规划的核心目录如下：
 
 ```text
-learning-journal/
+daily-driver/
 ├── src/
 │   ├── app/                 # 路由、应用外壳、根页面和异常页面
 │   ├── components/          # 导航、阅读排版和通用 UI 组件
