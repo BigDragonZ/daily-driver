@@ -1,4 +1,25 @@
 {
   "version": 1,
-  "nodes": []
+  "nodes": [
+    {
+      "id": "artificial-intelligence",
+      "title": "人工智能",
+      "slug": "artificial-intelligence",
+      "children": [
+        {
+          "id": "agentic-ai",
+          "title": "Agentic AI",
+          "slug": "agentic-ai",
+          "children": [
+            {
+              "id": "agentic-ai-engineering",
+              "title": "工程方法论与设计模式",
+              "slug": "engineering-methodology",
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
