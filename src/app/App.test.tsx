@@ -263,6 +263,45 @@ describe('App', () => {
     expect(screen.getByRole('heading', { level: 1, name: '写作即思考' })).toBeInTheDocument();
   });
 
+  it('renders an in-page table of contents from entry headings and links to them', () => {
+    const GuideEntry = () => (
+      <>
+        <p>导言</p>
+        <h2>为什么需要智能体</h2>
+        <p>性能对比</p>
+        <h3>评估基准</h3>
+        <h2>任务分解</h2>
+      </>
+    );
+    const guideNavigation: NavigationFile = {
+      version: 1,
+      nodes: [{ id: 'ai', title: '人工智能', slug: 'ai', children: [] }],
+    };
+    const guideRepository = createLearningRepository(guideNavigation, {
+      'guide.tsx': {
+        meta: { id: '2026-12-15-guide', date: '2026-12-15', title: '智能体指南', topicId: 'ai' },
+        default: GuideEntry,
+      },
+    });
+    window.history.pushState({}, '', '/learn/2026-12-15-guide');
+
+    render(<App repository={guideRepository} />);
+
+    const main = screen.getByRole('main');
+    const toc = within(main).getAllByRole('navigation', { name: '本文目录' })[0];
+    const links = within(toc).getAllByRole('link');
+    expect(links.map((link) => link.textContent)).toEqual([
+      '为什么需要智能体',
+      '评估基准',
+      '任务分解',
+    ]);
+    expect(links[0]).toHaveAttribute('href', '#为什么需要智能体');
+
+    fireEvent.click(links[2]);
+    expect(decodeURIComponent(window.location.hash)).toBe('#任务分解');
+    expect(document.getElementById('任务分解')).toHaveTextContent('任务分解');
+  });
+
   it('renders not-found for an unknown entry ID', () => {
     window.history.pushState({}, '', '/learn/does-not-exist');
     render(<App repository={createPopulatedRepository()} />);
