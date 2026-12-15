@@ -16,6 +16,12 @@
               "title": "工程方法论与设计模式",
               "slug": "engineering-methodology",
               "children": []
+            },
+            {
+              "id": "spec-driven-agent-coding",
+              "title": "规范驱动与编码智能体",
+              "slug": "spec-driven-coding",
+              "children": []
             }
           ]
         },
