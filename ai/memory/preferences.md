@@ -21,3 +21,8 @@
   - 来源：`docs/superpowers/specs/2026-12-14-daily-driver-design.md` 第 3.2 节；`docs/superpowers/plans/2026-12-14-daily-driver-foundation.md` Global Constraints
   - 日期：2026-12-14
   - 范围：根页面 `HomePage` 与网站信息架构
+
+- 学习站点与课程原文边界：当前学习页面统一生成在 `daily-driver` 项目中；课程转录原文取自 `/Users/naihe/Documents/tools/youtube_learning/input/`，只读引用不复制原文。不要混入 `academy/` 项目的建科流水线或学习状态。已学/在学课程的路径、名称与页面路由对应关系维护在 `docs/learning-course-map.md`，每次新增课程页面时同步更新。
+  - 来源：2026-12-15 用户明确纠正“你现在是在 daily-driver 项目，不要被另一个项目干扰，我们只是需要他的课程内容”，并要求记录已学课程路径、名称和页面的对应关系
+  - 日期：2026-12-15
+  - 范围：课程学习规划、`daily-entry` 页面生成与跨会话上下文恢复

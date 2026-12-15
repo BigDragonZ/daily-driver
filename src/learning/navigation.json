@@ -16,6 +16,25 @@
               "title": "工程方法论与设计模式",
               "slug": "engineering-methodology",
               "children": []
+            },
+            {
+              "id": "spec-driven-agent-coding",
+              "title": "规范驱动与编码智能体",
+              "slug": "spec-driven-coding",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "ai-prompting-collaboration",
+          "title": "AI 素养与提示词协作",
+          "slug": "ai-literacy-prompting",
+          "children": [
+            {
+              "id": "ai-prompting-workflows",
+              "title": "上下文、推理与多模态实践",
+              "slug": "context-reasoning-multimodal",
+              "children": []
             }
           ]
         }

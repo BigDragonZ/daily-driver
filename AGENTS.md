@@ -11,6 +11,7 @@
 3. `CONTRIBUTING.md`：代码、内容、测试和仓库规范。
 4. `ai/memory/preferences.md`：已确认的用户偏好（存在时）。
 5. 与当前任务匹配的 `ai/sop/` 和 `.claude/skills/` 资产。
+6. 涉及课程学习或每日页面生成时，先查 `docs/learning-course-map.md`：确认课程原文路径（`tools/youtube_learning/input/`）、课程与已生成页面的对应关系，不与其他项目（如 `academy/`）混淆。
 
 用户在当前会话中的明确要求优先于仓库文档；若要求改变长期规则，再同步更新文档。
 
