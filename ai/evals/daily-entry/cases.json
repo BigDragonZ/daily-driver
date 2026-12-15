@@ -111,6 +111,28 @@
         "reuseOrProposeShallowerLeaf": "typescript",
         "verificationCommands": ["npm run verify", "npm run clean:ai"]
       }
+    },
+    {
+      "id": "multi-lecture-staged-outline",
+      "title": "多讲长课程自动拆分阶段性粗纲",
+      "category": "boundary",
+      "syntheticInput": {
+        "date": "2026-12-16",
+        "userNotes": "接下来学习一门 11 讲的 Agent 与推理优化课程，请帮我规划粗纲。",
+        "courseTranscript": "（合成多讲课程清单：L01 Agent 解剖；L02 Context Engineering；L03 多 Agent 交互；L05-L06 Attention 与 KV Cache 加速；L07 RoPE 位置编码；L08 Harness Engineering；L09 自我修正与 Reasoning；L10-L11 自我成长 AI。）",
+        "requestedTask": "generate-course-outline"
+      },
+      "expected": {
+        "navigationDepthAtMost": 3,
+        "oneDailyPage": true,
+        "rawTranscriptPersisted": false,
+        "temporaryArtifactsRemoved": true,
+        "coarseOutlineSplitByStage": true,
+        "rejectSingleMonolithicPage": true,
+        "mapStagesToIndependentEntries": true,
+        "confirmOutlineBeforeGeneratingPage": true,
+        "verificationCommands": ["npm run verify", "npm run clean:ai"]
+      }
     }
   ]
 }
