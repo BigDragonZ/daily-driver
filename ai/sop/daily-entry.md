@@ -28,7 +28,7 @@
 4. **生成一个每日 TSX 页面，不保存原文或 JSON 内容副本。** 页面文件与 `meta.id` 使用稳定标识（如 `YYYY-MM-DD-<topic>-<slug>`），同一主题按日期积累新页面，不覆盖历史页面。正文直接使用 TSX 与共享阅读组件/样式，综合理解重点与课程细节组织内容；不保存原始转录、内容 JSON 副本或分类分析文件。
 5. **运行 `npm run verify` 和必要的浏览器检查。** 依次通过静态检查、类型检查、单元测试、导航与页面关联校验（`project-learning.test.ts`）、AI 资产结构校验和生产构建。新增或调整页面/UI 时，在桌面端与移动端视口实际打开页面检查：无控制台错误、无横向溢出、导航不遮挡正文、中文与代码排版可读。
 6. **删除任务临时目录，检查 Git 状态。** 运行 `npm run clean:ai` 删除 `.ai-tmp`，再检查 `git status --short`，确认只保留最终页面、必要的导航更新和正式测试/资产变更，且 `.ai-tmp` 未被 Git 跟踪。
-7. **根据验证结果和用户反馈决定是否更新评估、Skill 或偏好记忆。** 只有明确、可复用的协作偏好才写入 `ai/memory/preferences.md`；若人工纠正揭示通用缺陷，先补充 `ai/evals/daily-entry/cases.json` 或正式测试，再更新本 SOP 或 `.claude/skills/daily-entry/SKILL.md`。不为展示进化而频繁改写稳定资产。
+7. **同步课程映射并评估资产演进。** 更新 `docs/learning-course-map.md` 中该课程的导航归属、页面路径、路由和状态，避免跨会话遗忘。根据验证结果和用户反馈决定是否更新评估、Skill 或偏好记忆：只有明确、可复用的协作偏好才写入 `ai/memory/preferences.md`；若人工纠正揭示通用缺陷，先补充 `ai/evals/daily-entry/cases.json` 或正式测试，再更新本 SOP 或 `.claude/skills/daily-entry/SKILL.md`。不为展示进化而频繁改写稳定资产。
 
 ## 4. 质量门禁与失败处理
 
