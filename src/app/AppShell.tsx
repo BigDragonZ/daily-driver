@@ -1,4 +1,10 @@
-import { useState, type ReactNode } from 'react';
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from 'react';
 import { Link, useMatch, useNavigate } from 'react-router-dom';
 import { SidebarNavigation } from '../components/SidebarNavigation';
 import { TopNavigation } from '../components/TopNavigation';
@@ -33,6 +39,18 @@ export function AppShell({
   const navigate = useNavigate();
   const [selectedDomainId, setSelectedDomainId] = useState<string | null>(null);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const [headerHeight, setHeaderHeight] = useState(0);
+
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header || typeof ResizeObserver === 'undefined') return;
+    const updateHeight = () => setHeaderHeight(header.getBoundingClientRect().height);
+    updateHeight();
+    const observer = new ResizeObserver(updateHeight);
+    observer.observe(header);
+    return () => observer.disconnect();
+  }, []);
 
   const currentEntry = currentEntryId ? repository.getEntry(currentEntryId) : null;
   const topicPath = currentEntry ? findTopicPath(nodes, currentEntry.meta.topicId) : null;
@@ -52,36 +70,39 @@ export function AppShell({
   );
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div
+      className="flex min-h-screen flex-col"
+      style={{ '--shell-header-height': `${headerHeight}px` } as CSSProperties}
+    >
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-paper focus:px-4 focus:py-2 focus:text-amber"
       >
         跳到正文
       </a>
-      <header className="border-b border-rule">
-        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-6 py-5 sm:px-8 md:flex-row md:items-baseline md:justify-between">
-          <Link
-            to="/"
-            onClick={() => setMobileNavOpen(false)}
-            className="flex w-fit items-baseline gap-3"
-          >
-            <span className="font-serif text-xl font-semibold tracking-wide text-ink">日常手记</span>
-            <span className="text-[0.65rem] uppercase tracking-[0.25em] text-ink-muted">
-              Daily Driver
-            </span>
-          </Link>
-          {activeDomain && (
-            <TopNavigation
-              nodes={nodes}
-              currentId={activeDomain.id}
-              onSelect={handleSelectDomain}
-            />
-          )}
-        </div>
-      </header>
+      <header ref={headerRef} className="sticky top-0 z-40 border-b border-rule bg-paper">
+        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-5 sm:px-8 md:flex-row md:items-baseline md:justify-between">
+            <Link
+              to="/"
+              onClick={() => setMobileNavOpen(false)}
+              className="flex w-fit items-baseline gap-3"
+            >
+              <span className="font-serif text-xl font-semibold tracking-wide text-ink">日常手记</span>
+              <span className="text-[0.65rem] uppercase tracking-[0.25em] text-ink-muted">
+                Daily Driver
+              </span>
+            </Link>
+            {activeDomain && (
+              <TopNavigation
+                nodes={nodes}
+                currentId={activeDomain.id}
+                onSelect={handleSelectDomain}
+              />
+            )}
+          </div>
+        </header>
 
-      <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col md:flex-row">
+        <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col md:flex-row">
         {showSidebar && activeDomain && (
           <>
             <div className="border-b border-rule px-6 py-3 md:hidden">
@@ -106,16 +127,24 @@ export function AppShell({
                 </div>
               )}
             </div>
-            <aside className="hidden w-60 shrink-0 border-r border-rule px-8 py-12 md:block lg:w-64">
-              <SidebarNavigation
-                domain={activeDomain}
-                entries={entries}
-                currentEntryId={currentEntryId}
-              />
+            <aside className="hidden w-60 shrink-0 border-r border-rule md:block lg:w-64">
+              <div
+                className="sticky overflow-y-auto px-8 py-12 [scrollbar-width:none] hover:[scrollbar-width:thin] [&::-webkit-scrollbar]:hidden"
+                style={{
+                  top: 'var(--shell-header-height)',
+                  maxHeight: 'calc(100dvh - var(--shell-header-height))',
+                }}
+              >
+                <SidebarNavigation
+                  domain={activeDomain}
+                  entries={entries}
+                  currentEntryId={currentEntryId}
+                />
+              </div>
             </aside>
           </>
         )}
-        <main id="main-content" className="flex-1 px-6 py-12 sm:px-10 md:py-16 lg:px-16">
+        <main id="main-content" className="flex-1 px-6 py-12 sm:px-10 md:py-16 lg:px-10 xl:px-12">
           {children}
         </main>
       </div>
